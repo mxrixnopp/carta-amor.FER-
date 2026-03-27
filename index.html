@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Carta especial by Mxrixno 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<style>
+  body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(to top, #ffd6e0, #fff);
+  
+  /* 👇 QUITA FLEX */
+  display: block;
+
+  overflow-y: auto;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+}
+
+  .pantalla-inicio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra vertical */
+  align-items: center;     /* centra horizontal */
+  text-align: center;
+}
+  
+  h2 {
+    font-size: 1.6em;
+    color: #ff4f81;
+    text-shadow: 0 0 8px #fff;
+    margin-bottom: 15px;
+    animation: bounce 1.5s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+
+.envelope {
+  display: block;
+  margin: 20px auto; /* 🔥 lo centra */
+  width: 200px; /* tamaño */
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  z-index: 10;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+}
+  
+  .envelope:hover {
+    transform: scale(1.08);
+  }
+  
+  .envelope.open {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+  /* ⬇️ Texto de instrucción y flecha */
+  #arrow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrow-text {
+    color: #ff4f81;
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-top: 15px;
+    animation: fadeIn 2s ease-in-out infinite alternate;
+  }
+
+  .arrow {
+    font-size: 2.5em;
+    color: #ff4f81;
+    animation: arrowMove 1.2s infinite alternate;
+    margin-top: 5px;
+  }
+
+  @keyframes arrowMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(10px); }
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  /* 📄 Carta */
+.letter {
+  display: none;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+
+  width: 50%;          /* 🔥 se adapta al celular */
+  max-width: 300px;    /* 🔥 límite para que no sea gigante */
+  padding: 20px;       /* 🔥 menos espacio interno */
+
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+
+  text-align: left;
+  position: relative;
+  z-index: 2;
+
+  font-family: 'Dancing Script', cursive;
+  line-height: 1.5;
+  font-size: 1em;      /* 🔥 texto más pequeño */
+
+  margin: 10px auto;
+}
+  
+  .letter {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border-radius: 10px;
+  margin: 40px auto;
+  max-width: 600px;
+  width: 70%;
+
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 2px;
+  height: 100%;
+  background: rgba(255,0,0,0.2); /* línea roja tipo cuaderno */
+}
+  
+  .letter.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(0.5); opacity: 0; }
+  }
+
+ .date {
+  font-size: 0.75em;
+}
+
+.signature {
+  font-size: 0.9em;
+  }
+  
+  @media (max-width: 480px) {
+  .letter {
+    font-size: 0.95em;
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 1.3em;
+  }
+}
+  
+  .explosion-heart {
+  position: fixed;
+  font-size: 20px;
+  pointer-events: none;
+  animation: explode 0.8s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    opacity: 1;
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2) translate(var(--x), var(--y));
+  }
+}
+  
+  #new-title {
+  display: none;
+  text-align: center;
+  color: #ffb6c1;
+  font-size: 26px;
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#new-title.show {
+  opacity: 1;
+}
+
+.explosion-heart {
+  position: fixed;
+  font-size: 20px;
+  pointer-events: none;
+  animation: explode 0.8s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+<body>
+<audio id="popSound" src="pooop.mp3" preload="auto">
+</audio>
+  <audio id="music" loop>
+  <source src="miniña.mp3" type="audio/mpeg">
+</audio>
+  
+  <div class="pantalla-inicio">
+
+  <h2 id="instruction">💌 Carta especial para Fer 💕💗 💌</h2>
+
+  <div id="arrow-container">
+    <div class="arrow-text">Presiona para abrir</div>
+    <div class="arrow">⬇️</div>
+    
+  </div>
+
+  <img src="cozaron.jpg"
+       style="width: 200px;"
+       class="envelope"
+       id="envelope"
+       onclick="openEnvelope()">
+
+  
+<div class="letter" id="letter" style="display: none;">
+  <h2 id="titulo-carta">💌 Para ti, Mi Niña Fer💕💗 💌</h2>
+  <div class="date">Una cartita para Fer 26 de marzo de 2026💕💗</div>
+  <p id="text"></p>
+
+</div>
+
+<script>
+const message = `Mi niñaa peshosha💕💗
+
+Te amo desde aquí hasta la última parte de este mundo, gracias por hacerme tan feliz, conocerte hizo mejor mi vida, gracias por todo, eres mi salvacióna los problemas, juro que siempre te amaré, te amaré más que a nadie, por favor nunca dejes de sonreír, siempre ten esa bella sonrisa que perpleja tu lindo rostro, te amo infinitamente.
+
+Mi vida, te amo tanto, eres mi razón de vida, gracias a ti puedo ser feliz, tus ojos de perla hacen que mi corazón estalle, tus lindos y delicados labios que hacen perfecta tu sonrisa, para mí eres perfecta, tan única, simplemente bella, en este momento nos toca estar lejos pero espero que pronto podamos estar cerca y decirte lo mucho que te amo, y lo feliz que me hace tú existencia, eres mi amor, siempre te elegiré a ti ante todo, aveces me preguntó que estarás haciendo, "¿Estará bien?" "Espero que tenga un gran día" eres mi persona favorita, la chica que amo, y que siempre amaré, eres el amor de bida, no sabes lo feliz que soy cuando hablo contigo, cuando estoy en mis momentos difíciles en lo único que pienso es en ti, tú ayudas a librar todo lo malo, eres mi felicidad inmensa.
+
+Mibida, me haces muy feliz, de verdad no sé en que momento te volviste tan importante para mí, gracias por seguir conmigo, gracias por estar cuando más te necesito, gracias por siempre decirme cosas lindas^^, espero que algún día podamos conocernos, que pueda abrazarte y poder decirte todo lo que significas para mí.
+  
+Eres mi otra mitad, siento que me complementas, estoy tan feliz contigo incluso desdé el día que hablamos porque nunca había sentido algo tan bonito desdé el primer día que hablamos<3, me has dado razones para seguir aquí, simplemente te amo<3, eres tan perfecta para mí. Ninguna de estás palabras me serán suficientes para expresar todo lo que siento por ti.
+  
+Con mucho amoooor:
+  Tu noviecitoooo💕💗`;
+
+function typeWriter(text, element, speed = 30) {
+  let i = 0;
+  function write() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+      i++;
+      setTimeout(write, speed);
+    }
+  }
+  write();
+}
+  
+function openEnvelope() {
+  
+  function openEnvelope() {
+  document.querySelector('.pantalla-inicio').style.display = 'none';
+  document.getElementById('letter').style.display = 'block';
+}
+  
+  document.getElementById("envelope").addEventListener("click", openEnvelope);
+  
+  const titulo = document.getElementById("titulo-carta");
+  const textElement = document.getElementById("text");
+  const envelope = document.getElementById('envelope');
+  const letter = document.getElementById('letter');
+  const arrowContainer = document.getElementById('arrow-container');
+  const text = document.getElementById('instruction');
+  const music = document.getElementById("music");
+
+  // 👇 ocultar título
+  text.style.display = "none";
+  arrowContainer.style.display = "none";
+
+  setTimeout(() => {
+    letter.style.display = "block";
+    letter.classList.add("show");
+    
+    
+    typeWriter(message, textElement, 25);
+    startInfiniteHearts();
+  }, 600);
+
+  music.volume = 0;
+  music.play();
+
+  let vol = 0;
+  const fade = setInterval(() => {
+    if (vol < 0.4) {
+      vol += 0.02;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 150);
+
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    envelope.style.opacity = "0";
+  }, 300);
+
+  setTimeout(() => {
+    envelope.style.display = "none";
+    
+    titulo.style.display = "block";
+
+    letter.style.display = "block";
+    setTimeout(() => {
+      letter.classList.add("show");
+    }, 50);
+
+    startInfiniteHearts();
+  }, 600);
+}
+  
+function createHeartExplosion(x, y) {
+  
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("explosion-heart");
+    heart.textContent = "💖";
+
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+
+    // direcciones random
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = 80 + Math.random() * 50;
+
+    const moveX = Math.cos(angle) * distance + "px";
+    const moveY = Math.sin(angle) * distance + "px";
+
+    heart.style.setProperty("--x", moveX);
+    heart.style.setProperty("--y", moveY);
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 800);
+  }
+}
+  
+function startInfiniteHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.textContent = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 26) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }, 200);
+}
+document.addEventListener("click", (e) => {
+  createHeartExplosion(e.clientX, e.clientY);
+
+  const pop = document.getElementById("popSound");
+
+  if (pop) {
+    pop.pause();
+    pop.currentTime = 0;
+    pop.volume = 1;
+
+    const playPromise = pop.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        console.log("Error audio:", error);
+      });
+    }
+  }
+});
+</script>
+  
+</body>
+</html>
